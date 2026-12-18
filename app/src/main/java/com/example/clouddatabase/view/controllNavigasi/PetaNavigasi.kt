@@ -6,6 +6,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.clouddatabase.view.EntrySiswaScreen
 import com.example.clouddatabase.view.HomeScreen
 import com.example.clouddatabase.view.route.DestinasiDetail
 import com.example.clouddatabase.view.route.DestinasiEntry
@@ -35,6 +36,11 @@ fun HostNavigasi(
                 navigateToItemUpdate = {
                     navController.navigate("${DestinasiDetail.route}/${it}")
                 }
+            )
+        }
+        composable(DestinasiEntry.route) {
+            EntrySiswaScreen(
+                navigateBack = { navController.navigate(DestinasiHome.route) }
             )
         }
     }
