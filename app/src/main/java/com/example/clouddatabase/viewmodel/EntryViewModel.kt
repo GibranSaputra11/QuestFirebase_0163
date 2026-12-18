@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import com.example.clouddatabase.modeldata.DetailSiswa
 import com.example.clouddatabase.modeldata.UIStateSiswa
+import com.example.clouddatabase.modeldata.toDataSiswa
 import com.example.clouddatabase.repositori.RepositorySiswa
 
 class EntryViewModel(private val repositorySiswa: RepositorySiswa) : ViewModel() {
@@ -16,6 +17,21 @@ class EntryViewModel(private val repositorySiswa: RepositorySiswa) : ViewModel()
     private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa): Boolean {
         return with(uiState) {
             nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
+        }
+    }
+
+    fun updateUiState(detailSiswa: DetailSiswa) {
+        uiStateSiswa =
+            UIStateSiswa(
+                detailSiswa = detailSiswa,
+                isEntryValid = validasiInput(detailSiswa)
+            )
+    }
+
+    /* Fungsi untuk menyimpan data yang di-entry */
+    suspend fun addSiswa() {
+        if (validasiInput()) {
+            repositorySiswa.postDataSiswa(uiStateSiswa.detailSiswa.toDataSiswa())
         }
     }
 }
