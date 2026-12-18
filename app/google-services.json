@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "327458727261",
+    "project_id": "pam-p12",
+    "storage_bucket": "pam-p12.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:327458727261:android:bc6dc7cfa88357599574b4",
+        "android_client_info": {
+          "package_name": "com.example.clouddatabase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCnb7IeqpIj7UCHknUtVtXOinB5qKE4dwY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
