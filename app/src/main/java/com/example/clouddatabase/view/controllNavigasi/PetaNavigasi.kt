@@ -3,12 +3,17 @@ package com.example.clouddatabase.view.controllNavigasi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.example.clouddatabase.view.DetailSiswaScreen
+import com.example.clouddatabase.view.EditSiswaScreen
 import com.example.clouddatabase.view.EntrySiswaScreen
 import com.example.clouddatabase.view.HomeScreen
 import com.example.clouddatabase.view.route.DestinasiDetail
+import com.example.clouddatabase.view.route.DestinasiEdit
 import com.example.clouddatabase.view.route.DestinasiEntry
 import com.example.clouddatabase.view.route.DestinasiHome
 
