@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.clouddatabase.modeldata.DetailSiswa
 import com.example.clouddatabase.modeldata.UIStateSiswa
+import com.example.clouddatabase.modeldata.toDataSiswa
 import com.example.clouddatabase.modeldata.toUiStateSiswa
 import com.example.clouddatabase.repositori.RepositorySiswa
 import com.example.clouddatabase.view.route.DestinasiDetail
@@ -42,6 +43,17 @@ class EditViewModel(
     private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa): Boolean {
         return with(uiState) {
             nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
+        }
+    }
+
+    suspend fun editSatuSiswa() {
+        if (validasiInput(uiStateSiswa.detailSiswa)) {
+            try {
+                repositorySiswa.editSatuSiswa(idSiswa, uiStateSiswa.detailSiswa.toDataSiswa())
+                println("Update Sukses: $idSiswa")
+            } catch (e: Exception) {
+                println("Update Error: ${e.message}")
+            }
         }
     }
 }
