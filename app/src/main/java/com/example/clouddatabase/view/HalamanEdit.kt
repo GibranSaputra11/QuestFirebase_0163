@@ -1,5 +1,6 @@
 package com.example.clouddatabase.view
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -27,6 +28,12 @@ fun EditSiswaScreen(
             )
         },
         modifier = modifier
-    ) { _ ->
+    ) { innerPadding ->
+        EntrySiswaBody(
+            uiStateSiswa = viewModel.uiStateSiswa,
+            onSiswaValueChange = viewModel::updateUiState,
+            onSaveClick = {},
+            modifier = Modifier.padding(innerPadding)
+        )
     }
 }
